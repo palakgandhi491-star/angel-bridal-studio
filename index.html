@@ -470,6 +470,14 @@ nav a:hover {color:var(--gold)}
 
 }
 
+.verify-box button:disabled {
+
+  opacity:.6;
+
+  cursor:wait;
+
+}
+
 #verifyResult {
 
   margin-top:18px;
@@ -616,7 +624,7 @@ BEAUTY · CONFIDENCE · ELEGANCE | SANGAMNER, MAHARASHTRA
 
   <div class="about">
 
-    <div>
+    <div class="founder-image">
 
       <img src="sonal-gandhi.webp" alt="Sonal Gandhi">
 
@@ -736,7 +744,7 @@ BEAUTY · CONFIDENCE · ELEGANCE | SANGAMNER, MAHARASHTRA
 
 </section>
 
-<section class="section">
+<section class="section poster-section">
 
   <div class="kicker">Our studio</div>
 
@@ -756,7 +764,7 @@ BEAUTY · CONFIDENCE · ELEGANCE | SANGAMNER, MAHARASHTRA
 
 </section>
 
-<section class="section" id="gallery">
+<section class="section gallery-section" id="gallery">
 
   <div class="kicker">Our work</div>
 
@@ -1017,6 +1025,58 @@ form.addEventListener("submit", async function(event) {
     button.disabled = false;
 
     button.textContent = "VERIFY CERTIFICATE";
+
+  }
+
+});
+
+/* Automatically hide missing images and their empty sections */
+
+document.querySelectorAll("img").forEach(function(img) {
+
+  function hideBrokenImage() {
+
+    if (img.naturalWidth === 0) {
+
+      img.style.display = "none";
+
+      if (img.closest(".gallery")) {
+
+        const gallery = img.closest(".gallery");
+
+        const section = gallery.closest(".gallery-section");
+
+        if (gallery.querySelectorAll("img:not([style*='display: none'])").length === 0) {
+
+          section.style.display = "none";
+
+        }
+
+      }
+
+      if (img.closest(".poster")) {
+
+        const section = img.closest(".poster-section");
+
+        section.style.display = "none";
+
+      }
+
+      if (img.closest(".founder-image")) {
+
+        img.closest(".founder-image").style.display = "none";
+
+      }
+
+    }
+
+  }
+
+  img.addEventListener("error", hideBrokenImage);
+
+  if (img.complete && img.naturalWidth === 0) {
+
+    hideBrokenImage();
 
   }
 
